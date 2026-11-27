@@ -17,20 +17,36 @@
 ###     minimap2 samtools syri plotsr
 
 source "/gpfs01/home/${USER}/.bashrc"
-conda activate synteny
+
+### conda create -n synteny-env \
+###     -c conda-forge \
+###     -c bioconda \
+###     minimap2 \
+###     mummer \
+###     syri \
+###     plotsr \
+###     samtools \
+###     seqkit \
+###     bioawk\
+###     bcftools\
+###     bcftools\
+###     bedtools\
+###     blast
+conda activate synteny-env
 
 # Set output directory
 wkdir=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/genome_comparison
 
 # Location of genomes
 MARINE=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCA_046562415.1_Duke_GAcu_1.0_genomic.fna
+FRESHWATER=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCF_016920845.1_GAculeatus_UGA_version5_genomic.fna
 DUIN_hap1=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/DUIN_assemblies/Duin_resident.asm.bp.hap1.p_ctg.gfa.fasta
 DUIN_hap2=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/DUIN_assemblies/Duin_resident.asm.bp.hap2.p_ctg.gfa.fasta
 SCAD=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/DUIN_assemblies/Scad_v1_ont_blobs.fa
 DUIN_ONT=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/DUIN_assemblies/Duin_v1_ont_blobs.fa
-BC_Hap1=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/DUIN_assemblies/BC_SheffieldPond.asm.bp.hap1.p_ctg.gfa.fasta
-BC_Hap2=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/DUIN_assemblies/BC_SheffieldPond.asm.bp.hap2.p_ctg.gfa.fasta
 
+# Map each genome to the MARINE GENOME
+minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $MARINE $FRESHWATER | gzip > $wkdir/MARINE_FRESHWATER.paf.gz
 minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $MARINE $DUIN_hap1 | gzip > $wkdir/MARINE_DUIN_hap1.paf.gz
 minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $MARINE $DUIN_hap2 | gzip > $wkdir/MARINE_DUIN_hap2.paf.gz
 minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $MARINE $SCAD | gzip > $wkdir/MARINE_SCAD.paf.gz
@@ -38,8 +54,7 @@ minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $DUIN_hap1 $SCAD
 minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $MARINE $DUIM | gzip > $wkdir/MARINE_DUIM.paf.gz
 minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $DUIN_hap1 $DUIN_ONT | gzip > $wkdir/DUIN_hap1_DUIN_ONT.paf.gz
 minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $MARINE $DUIN_ONT | gzip > $wkdir/MARINE_DUIN_ONT.paf.gz
-minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $MARINE $BC_Hap1 | gzip > $wkdir/MARINE_BC_Hap1.paf.gz
-minimap2 -t $SLURM_CPUS_PER_TASK -r 5000 -g 5000 -N 10 -x asm20 $MARINE $BC_Hap2 | gzip > $wkdir/MARINE_BC_Hap2.paf.gz
+
 
 conda deactivate
 # Extract atp1a1a from each of the genomes
@@ -47,257 +62,164 @@ conda deactivate
 ### Plot results
 module load R-uoneasy/4.5.1-gfbf-2025a
 module load R-bundle-CRAN/2025.10-foss-2025a
+
+# Code that 
+# 1) Plots alignement for each of the assemblies
+# 2) Create file that contains the contig(s) that align up with chromosome I, and what the strand direction of that contig is
 Rscript /gpfs01/home/mbzcp2/code/Github/stickleback-Uist-species-pairs/2_Results/2_2_Divergence_estimates/20.01-genome-alignment-chrI-synteny.R
 module purge
 
-conda activate synteny
-
+conda activate synteny-env
 # Extract contigs that matched with the inversion
-#DUIN
-bioawk -v dir="$wkdir" -c fastx 'BEGIN{while((getline k < (dir "/DUIN_hap1_chrI_inv_contigs.txt"))>0) i[k]=1} {if(i[$name]) print ">"$name"\n"revcomp($seq)}' "$DUIN_hap1" > "$wkdir/DUIN_Hap1_ChrInv.fa"
-#SCAD
-bioawk -v dir="$wkdir" -c fastx 'BEGIN{while((getline k < (dir "/MARINE_SCAD_hap1_inv1_contigs.txt"))>0) i[k]=1} {if(i[$name]) print ">"$name"\n"revcomp($seq)}' "$SCAD" > "$wkdir/SCAD_ChrInv.fa"
-bioawk -c fastx 'length($seq) >= 100000 { print ">"$name"\n"$seq}' "$wkdir/SCAD_ChrInv.fa" > $wkdir/SCAD_ChrInv_sub.fa
+# If the (whole) contig was reversed then revcomp the alignment
+for asm in FRESHWATER DUIN_hap1 DUIN_hap2 SCAD DUIN_ONT
+do
+  bioawk -v dir="$wkdir" -v ASM="$asm" -c fastx '
+  BEGIN {
+      while ((getline line < (dir "/" ASM "_chrI_inv_contigs.txt")) > 0) {
+          split(line, f, "\t")
+          strand[f[1]] = f[6]
+          start[f[1]]  = f[4]
+          end[f[1]]    = f[5]
+      }
+  }
 
-# DUIN ONT
-bioawk -v dir="$wkdir" -c fastx 'BEGIN{while((getline k < (dir "/DUIN_ONT_chrI_inv_contigs.txt"))>0) i[k]=1} {if(i[$name]) print ">"$name"\n"revcomp($seq)}' "$DUIN_ONT" > "$wkdir/DUIN_ONT_ChrInv.fa"
+  ($name in strand) {
 
-#BC
-bioawk -v dir="$wkdir" -c fastx 'BEGIN{while((getline k < (dir "/MARINE_BC_Hap1_chrI_contigs.txt"))>0) i[k]=1} {if(i[$name]) print ">"$name"\n"revcomp($seq)}' "$BC_Hap1" > "$wkdir/BC_Hap1_ChrInv.fa"
+      s = start[$name]
+      e = end[$name]
 
+      # handle coordinates in either orientation
+      if (s > e) {
+          tmp = s
+          s = e
+          e = tmp
+      }
+
+      len = e - s + 1
+
+      if (len >= 10000) {
+          subseq = substr($seq, s, len)
+
+          print ">" $name
+
+          if (strand[$name] == "-1")
+              print revcomp(subseq)
+          else
+              print subseq
+      }
+  }' "${!asm}" > "$wkdir/${asm}_ChrI_Inv.fa"
+done
+# Extract just chromsome I from
 # Approx position of inversion CM102076.1 26500000, 27130000
 bioawk -c fastx '$name == "CM102076.1" {print ">"$name"\n"$seq}' $MARINE > $wkdir/MARINE_ChrInv.fa
 
-mkdir -p $wkdir/syri
-## MARINE DUIN
-nucmer \
---maxmatch \
-    -l 100 \
-    -c 500 \
-    $wkdir/MARINE_ChrInv.fa \
-    $wkdir/DUIN_Hap1_ChrInv.fa \
-    -p $wkdir/MARINE_DUIN
+# Make folder
+mkdir -p "$wkdir/syri"
 
-delta-filter -m \
-  $wkdir/MARINE_DUIN.delta \
-  > $wkdir/MARINE_DUIN.filter.delta
+#######################################
+# Alignment + SyRI function
+#######################################
 
-show-coords -THrd \
-  $wkdir/MARINE_DUIN.filter.delta \
-  > $wkdir/MARINE_DUIN.coords
+run_syri() {
+    local prefix=$1
+    local query=$2
+    # Run nucmer fot aligning assemblies
+    nucmer \
+        --maxmatch \
+        -l 20 \
+        -c 65 \
+        -b 500 \
+        "$wkdir/MARINE_ChrInv.fa" \
+        "$query" \
+        -p "$wkdir/$prefix"
 
-syri \
-  -c $wkdir/MARINE_DUIN.coords \
-  -d $wkdir/MARINE_DUIN.filter.delta \
-  -r $wkdir/MARINE_ChrInv.fa \
-  -q $wkdir/DUIN_Hap1_ChrInv.fa \
-  --dir $wkdir/syri \
-  --prefix MARINE_DUIN_
+    delta-filter -m \
+        "$wkdir/${prefix}.delta" \
+        > "$wkdir/${prefix}.filter.delta"
 
-## MARINE SCAD
-nucmer \
---maxmatch \
-    -l 100 \
-    -c 500 \
-    $wkdir/MARINE_ChrInv.fa \
-    $wkdir/SCAD_ChrInv_sub.fa \
-    -p $wkdir/MARINE_SCAD
+    show-coords -THrd \
+        "$wkdir/${prefix}.filter.delta" \
+        > "$wkdir/${prefix}.coords"
 
-delta-filter -m \
-  $wkdir/MARINE_SCAD.delta \
-  > $wkdir/MARINE_SCAD.filter.delta
+    syri \
+        -c "$wkdir/${prefix}.coords" \
+        -d "$wkdir/${prefix}.filter.delta" \
+        -r "$wkdir/MARINE_ChrInv.fa" \
+        -q "$query" \
+        --dir "$wkdir/syri" \
+        --prefix "${prefix}_Sen"
+}
 
-show-coords -THrd \
-  $wkdir/MARINE_SCAD.filter.delta \
-  > $wkdir/MARINE_SCAD.coords
+#######################################
+# Run all comparisons
+#######################################
 
-syri \
-  -c $wkdir/MARINE_SCAD.coords \
-  -d $wkdir/MARINE_SCAD.filter.delta \
-  -r $wkdir/MARINE_ChrInv.fa \
-  -q $wkdir/SCAD_ChrInv_sub.fa \
-  --dir $wkdir/syri \
-  --prefix MARINE_SCAD_
+run_syri "MARINE_FRESHWATER" "$wkdir/FRESHWATER_ChrI_Inv.fa" &
+run_syri "MARINE_DUINHap1" "$wkdir/DUIN_hap1_ChrI_Inv.fa" &
+run_syri "MARINE_DUINHap2" "$wkdir/DUIN_hap2_ChrI_Inv.fa" &
+run_syri "MARINE_SCAD"     "$wkdir/SCAD_ChrInv_ChrI_Inv.fa" &
+run_syri "MARINE_DUIN_ONT" "$wkdir/DUIN_ONT_ChrI_Inv.fa" &
+wait
 
-nucmer \
---maxmatch \
-    -l 100 \
-    -c 500 \
-    $wkdir/MARINE_ChrInv.fa \
-    $wkdir/BC_Hap1_ChrInv.fa \
-    -p $wkdir/MARINE_BC
-
-delta-filter -m \
-  $wkdir/MARINE_BC.delta \
-  > $wkdir/MARINE_BC.filter.delta
-
-show-coords -THrd \
-  $wkdir/MARINE_BC.filter.delta \
-  > $wkdir/MARINE_BC.coords
-
-syri \
-  -c $wkdir/MARINE_BC.coords \
-  -d $wkdir/MARINE_BC.filter.delta \
-  -r $wkdir/MARINE_ChrInv.fa \
-  -q $wkdir/BC_Hap1_ChrInv.fa \
-  --dir $wkdir/syri \
-  --prefix MARINE_BC_
-
-
-nucmer \
---maxmatch \
-    -l 100 \
-    -c 500 \
-    $wkdir/MARINE_ChrInv.fa \
-    $wkdir/DUIN_ONT_ChrInv.fa \
-    -p $wkdir/MARINE_DUIN_ONT
-
-delta-filter -m \
-  $wkdir/MARINE_DUIN_ONT.delta \
-  > $wkdir/MARINE_DUIN_ONT.filter.delta
-
-show-coords -THrd \
-  $wkdir/MARINE_DUIN_ONT.filter.delta \
-  > $wkdir/MARINE_DUIN_ONT.coords
-
-syri \
-  -c $wkdir/MARINE_DUIN_ONT.coords \
-  -d $wkdir/MARINE_DUIN_ONT.filter.delta \
-  -r $wkdir/MARINE_ChrInv.fa \
-  -q $wkdir/DUIN_ONT_ChrInv.fa \
-  --dir $wkdir/syri \
-  --prefix MARINE_DUIN_ONT_
-
+conda deactivate
+conda activate synteny-env
 ## Merge all vcfs
-bcftools sort $wkdir/syri/MARINE_SCAD_syri.vcf | bcftools reheader -s <(echo -e "sample\tSCAD") | bcftools view -Ob -o $wkdir/syri/MARINE_SCAD_syri.bcf 
-bcftools sort $wkdir/syri/MARINE_DUIN_syri.vcf | bcftools reheader -s <(echo -e "sample\tDUIN") | bcftools view -Ob -o $wkdir/syri/MARINE_DUIN_syri.bcf
-bcftools sort $wkdir/syri/MARINE_BC_syri.vcf | bcftools reheader -s <(echo -e "sample\tBCSP") | bcftools view -Ob -o $wkdir/syri/MARINE_BC_syri.bcf
+# 1) Sort vcfs and add in sample name
+bcftools sort $wkdir/syri/MARINE_SCAD_Sensyri.vcf | bcftools reheader -s <(echo -e "sample\tSCAD") | bcftools view -Ob -o $wkdir/syri/MARINE_SCAD_syri.bcf 
+bcftools sort $wkdir/syri/MARINE_DUINHap1_Sensyri.vcf | bcftools reheader -s <(echo -e "sample\tDUINHap1") | bcftools view -Ob -o $wkdir/syri/MARINE_DUINHap1_syri.bcf
+bcftools sort $wkdir/syri/MARINE_DUINHap2_Sensyri.vcf | bcftools reheader -s <(echo -e "sample\tDUINHap2") | bcftools view -Ob -o $wkdir/syri/MARINE_DUINHap2_syri.bcf
 
-bcftools index -f $wkdir/syri/MARINE_DUIN_syri.bcf
+# Index before mereging
+bcftools index -f $wkdir/syri/MARINE_DUINHap1_syri.bcf
+bcftools index -f $wkdir/syri/MARINE_DUINHap2_syri.bcf
 bcftools index -f $wkdir/syri/MARINE_SCAD_syri.bcf
-bcftools index -f $wkdir/syri/MARINE_BC_syri.bcf
+
+# SYN = Syntenic region, INV = Inversion, TRANS = Translocation, INVTR = Inverted Translocation
+# SYNAL = Syntenic alignment, DUP = Duplication, INVDP = Inverted Duplication, SYNAL = Syntenic alignment, INVAL = Inversion alignment
+# TRANSAL = Translocation alignment, INVTRAL = Inverted Translocation alignment, DUPAL = Duplication alignment, 
+# INVDPAL = Inverted Duplication alignment, HDR = Highly diverged regions, INS = Insertion in non-reference genome, 
+# DEL = Deletion in non-reference genome, CPG = Copy gain in non-reference genome, CPL = Copy loss in non-reference genome, 
+# SNP = Single nucleotide polymorphism, TDM = Tandem repeat
+
+## Concantonate all aligned and non aligned regions of the genome
+## Retain all regions that don't have alignments
+# NOTAL = Not Aligned region, TDM = Tandem repeat, DEL = Deletion in non-reference genome, HDR = Highly diverged regions
+# HDR do not contain any SNPs within that region
+cat $wkdir/syri/MARINE_SCAD_Sensyri.out $wkdir/syri/MARINE_DUINHap1_Sensyri.out $wkdir/syri/MARINE_DUINHap2_Sensyri.out | \
+  awk -v OFS='\t' '$11 ~ /^(NOTAL|TDM|DEL|HDR)$/ && $1 != "-" {print $1, $2, $3}' | \
+  bedtools sort -i stdin | bedtools merge -i stdin > $wkdir/syri/Non_homologous_regions.bed
+
+# Merging vcf. This needs to be done carefully to avoid imputing missing values leading to increased "marine" genome
+# The -0 imputes the sample to have the reference genotype (Marine) if missing
+bcftools merge -m snps -0 $wkdir/syri/MARINE_DUINHap2_syri.bcf $wkdir/syri/MARINE_DUINHap1_syri.bcf $wkdir/syri/MARINE_SCAD_syri.bcf  | \
+    bcftools view -v snps -t CM102076.1:26500000-27130000 | \
+    bcftools view -T ^$wkdir/syri/Non_homologous_regions.bed -Ob -o $wkdir/syri/genome_compare.bcf
+bcftools index -f $wkdir/syri/genome_compare.bcf
 
 bcftools view -t CM102076.1:26500000-27130000 -Ob -o $wkdir/syri/species_pairs_chrI_inv.bcf /gpfs01/home/mbzcp2/data/sticklebacks/vcfs/GCA_046562415.1_Duke_GAcu_1.0_genomic/ploidy_aware_HWEPops_MQ10_BQ20/stickleback.bcf
 bcftools index -f $wkdir/syri/species_pairs_chrI_inv.bcf
-
-bcftools merge -m snps -0 $wkdir/syri/MARINE_DUIN_syri.bcf $wkdir/syri/MARINE_SCAD_syri.bcf $wkdir/syri/MARINE_BC_syri.bcf  | \
-    bcftools view -v snps -t CM102076.1:26500000-27130000 -Ob -o $wkdir/syri/genome_compare.bcf
-bcftools index -f $wkdir/syri/genome_compare.bcf
-
 bcftools merge -m snps $wkdir/syri/species_pairs_chrI_inv.bcf $wkdir/syri/genome_compare.bcf | bcftools view -Oz -o $wkdir/syri/genome_compare_wSpPairs.vcf.gz
 
 
-module load blast-uoneasy/2.14.1-gompi-2023a
-module load bedtools-uoneasy
-
-MARINE_CDS=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCA_046562415.1_Duke_GAcu_1.0_genomic_functional_annotation/GCA_046562415.1_Duke_GAcu_1.0_genomic_CDS.fa
-
-grep -w "g1118" /gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCA_046562415.1_Duke_GAcu_1.0_genomic_functional_annotation/GCA_046562415.1_Duke_GAcu_1.0_genomic_blast_matches.gtf | \
-    awk -v OFS='\t' '$5=="gene" {print $1, $2, $3}' > ${output_dir}/atp1a1a_gene.bed
-bedtools getfasta -fi $MARINE -bed ${output_dir}/atp1a1a_gene.bed > $wkdir/MARINE_Hap1_atp1a1a.fa
-
-blastn -query  $wkdir/MARINE_Hap1_atp1a1a.fa -subject $DUIN_hap1 \
-    -out $wkdir/DUIN_Hap1_atp1a1a.blast.out -evalue 1e-5 -outfmt "6"
-
-# Pull out all the matching regions of the DUIN hap1 genome and make a new fasta file
-awk '$3 > 80 {
-    if ($9 < $10)
-        print $2"\t"$9"\t"$10;
-    else
-        print $2"\t"$10"\t"$9;
-}' $wkdir/DUIN_Hap1_atp1a1a.blast.out | sort -k1,1 -k2,2n | awk 'BEGIN{OFS="\t"} {print $1,$2,$3}' > $wkdir/DUIN_Hap1_atp1a1a.blast.merged.bed
-# Merge overlapping regions
-bedtools merge -i $wkdir/DUIN_Hap1_atp1a1a.blast.merged.bed > $wkdir/DUIN_Hap1_atp1a1a.blast.merged.sorted.bed
-# Extract the sequences from the DUIN hap1 genome
-bedtools getfasta -fi $DUIN_hap1 -bed $wkdir/DUIN_Hap1_atp1a1a.blast.merged.bed > $wkdir/DUIN_Hap1_atp1a1a.blast.merged.sorted.fa
-
-
-
-#################
-## MARINE DUIN ##
-#################
-
-nucmer \
---maxmatch \
-    -l 100 \
-    -c 500 \
-    $MARINE \
-    $DUIN \
-    -p $wkdir/MARINE_DUIN
-
-delta-filter -m \
-  $wkdir/MARINE_DUIN.delta \
-  > $wkdir/MARINE_DUIN.filter.delta
-
-show-coords -THrd \
-  $wkdir/MARINE_DUIN.filter.delta \
-  > $wkdir/MARINE_DUIN.coords
-
-syri \
-  -c $wkdir/MARINE_DUIN.coords \
-  -d $wkdir/MARINE_DUIN.filter.delta \
-  -r $MARINE \
-  -q $DUIN \
-  --nosnp \
-  --dir $wkdir/syri_MARINE_DUIN \
-  --prefix MARINE_DUIN_
-
-
-#################
-## MARINE SCAD ##
-#################
-
-### nucmer \
-### --maxmatch \
-###     -l 100 \
-###     -c 500 \
-###     $MARINE \
-###     $SCAD \
-###     -p $wkdir/MARINE_SCAD
-### 
-### delta-filter -m \
-###   $wkdir/MARINE_SCAD.delta \
-###   > $wkdir/MARINE_SCAD.filter.delta
-### 
-### show-coords -THrd \
-###   $wkdir/MARINE_SCAD.filter.delta \
-###   > $wkdir/MARINE_SCAD.coords
-### 
-### syri \
-###   -c $wkdir/MARINE_SCAD.coords \
-###   -d $wkdir/MARINE_SCAD.filter.delta \
-###   -r $MARINE \
-###   -q $SCAD \
-###   --nosnp \
-###   --dir $wkdir \
-###   --prefix MARINE_SCAD_
-
-####### #################
-#######  ## DUIN SCAD ##
-####### #################
-####### 
-####### ## DUIN SCAD
-####### nucmer \
-####### --maxmatch \
-#######     -l 100 \
-#######     -c 500 \
-#######     $DUIN \
-#######     $SCAD \
-#######     -p $wkdir/DUIN_SCAD
-####### 
-####### delta-filter -m \
-#######   $wkdir/DUIN_SCAD.delta \
-#######   > $wkdir/DUIN_SCAD.filter.delta
-####### 
-####### show-coords -THrd \
-#######   $wkdir/DUIN_SCAD.filter.delta \
-#######   > $wkdir/DUIN_SCAD.coords
-####### 
-####### syri \
-#######   -c $wkdir/DUIN_SCAD.coords \
-#######   -d $wkdir/DUIN_SCAD.filter.delta \
-#######   -r $DUIN \
-#######   -q $SCAD \
-#######   --nosnp \
-#######   --dir $wkdir/syri_DUIN_SCAD \
-#######   --prefix DUIN_SCAD_
+#### MARINE_CDS=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCA_046562415.1_Duke_GAcu_1.0_genomic_functional_annotation/GCA_046562415.1_Duke_GAcu_1.0_genomic_CDS.fa
+#### 
+#### grep -w "g1118" /gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCA_046562415.1_Duke_GAcu_1.0_genomic_functional_annotation/GCA_046562415.1_Duke_GAcu_1.0_genomic_blast_matches.gtf | \
+####     awk -v OFS='\t' '$5=="gene" {print $1, $2, $3}' > ${output_dir}/atp1a1a_gene.bed
+#### bedtools getfasta -fi $MARINE -bed ${output_dir}/atp1a1a_gene.bed > $wkdir/MARINE_Hap1_atp1a1a.fa
+#### 
+#### blastn -query  $wkdir/MARINE_Hap1_atp1a1a.fa -subject $DUIN_hap1 \
+####     -out $wkdir/DUIN_Hap1_atp1a1a.blast.out -evalue 1e-5 -outfmt "6"
+#### 
+#### # Pull out all the matching regions of the DUIN hap1 genome and make a new fasta file
+#### awk '$3 > 80 {
+####     if ($9 < $10)
+####         print $2"\t"$9"\t"$10;
+####     else
+####         print $2"\t"$10"\t"$9;
+#### }' $wkdir/DUIN_Hap1_atp1a1a.blast.out | sort -k1,1 -k2,2n | awk 'BEGIN{OFS="\t"} {print $1,$2,$3}' > $wkdir/DUIN_Hap1_atp1a1a.blast.merged.bed
+#### # Merge overlapping regions
+#### bedtools merge -i $wkdir/DUIN_Hap1_atp1a1a.blast.merged.bed > $wkdir/DUIN_Hap1_atp1a1a.blast.merged.sorted.bed
+#### # Extract the sequences from the DUIN hap1 genome
+#### bedtools getfasta -fi $DUIN_hap1 -bed $wkdir/DUIN_Hap1_atp1a1a.blast.merged.bed > $wkdir/DUIN_Hap1_atp1a1a.blast.merged.sorted.fa
+#### 
