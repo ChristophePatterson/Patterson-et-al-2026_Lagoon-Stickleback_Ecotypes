@@ -1,3 +1,4 @@
+.libPaths(c("/gpfs01/home/mbzcp2/R/x86_64-pc-linux-gnu-library/4.5.1", .libPaths()))
 library(vcfR)
 library(LEA)
 library(data.table)
@@ -20,7 +21,7 @@ outdir <- dirname(vcf.file)
 ## Get coding region of atp1a1a
 # Read vcf
 #vcf.atp1a1a.file <- args[2]
-vcf.atp1a1a.file <- "/gpfs01/home/mbzcp2/data/sticklebacks/results/GCA_046562415.1_Duke_GAcu_1.0_genomic/ploidy_aware_HWEPops_MQ10_BQ20/Regions_of_interest/ChrI_Inv/stickleback_SNPs.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2_atp1a1a.vcf.gz"
+vcf.atp1a1a.file <- "/gpfs01/home/mbzcp2/data/sticklebacks/results/GCA_046562415.1_Duke_GAcu_1.0_genomic/ploidy_aware_HWEPops_MQ10_BQ20/Regions_of_interest/ChrI_Inv/stickleback_all.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2_atp1a1a.vcf.gz"
 vcf.atp1a1a <- read.vcfR(vcf.atp1a1a.file)
 
 # Make vcf be in alphabetical order
@@ -757,9 +758,12 @@ gene.mds.plot <- ggplot(gene_data) +
   geom_jitter(aes(PC1, PC2, col = Ecotype, shape = Ecotype)) +
   scale_color_manual(values = c("#FFC107", "#1E88E5", "#009E73"), na.translate = F) +
   scale_shape_manual(values = c(15,19,17), na.translate = F) +
-  facet_wrap(~start+gene, scale = "free")
+  facet_wrap(~paste0(start,"-",end)+gene+PC1.perc+PC2.perc, scale = "free") +
+  theme_bw()
 
-ggsave("test.png", gene.mds.plot)
+ggsave("test.png", gene.mds.plot, width = 7.96, height = 7.96)
+ggsave(paste0(outdir,"/chrI_inv_mds_and_gene-njtree.png"), gene.mds.plot, width = 7.96, height = 7.96)
+ggsave(paste0(outdir,"/chrI_inv_mds_and_gene-njtree.pdf"), gene.mds.plot, width = 7.96, height = 7.96)
 
 gene.mds.plot <- ggplot(gene_data[gene_data$gene=="atp1a1a",]) +
   geom_jitter(aes(PC1, PC2, col = Ecotype, shape = Ecotype)) +
@@ -848,6 +852,48 @@ ggsave(paste0(outdir,"/chrI_inv_mds_and_gene-njtree.pdf"),
        plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")", theme = theme(plot.tag = element_text(size = 16))), 
        width = 15, height = 16)
 
+geno.inv.snp.idx <- which(vcf.SNPs@fix[, "CHROM"] == "CM102076.1" &
+                       between(as.numeric(vcf.SNPs@fix[, "POS"]), 26777508, 26917665))
+geno.mat <- cbind(extract.gt(vcf.SNPs[geno.inv.snp.idx,], return.alleles = F),
+                    MARINE = "0/0")
+geno.mat <- matrix(as.integer(factor(geno.mat, levels = c("0/0", "0/1", "1/1")))-1, 
+                     nrow = nrow(geno.mat), dimnames = dimnames(geno.mat))
+
+# Convert to tidy format
+geno.df <- pivot_longer(data.frame(cbind(geno.mat, SNP = rownames(geno.mat))), cols = colnames(geno.mat), names_to = "sample", values_to = "GT") %>%
+  mutate(pos = as.numeric(str_split_i(SNP, "_", 2)),
+         pos.order = dense_rank(pos),
+         chr = str_split_i(SNP, "_", 1),
+         het = GT == 1, GT = as.numeric(GT)) %>% select(-SNP) %>%
+         merge(seq_data,  by.x = "sample", by.y = "individual", all.x = T)
+# plot
+GT.plot <- ggplot(geno.df) +
+  # geom_tile(aes(pos.order, sample, fill = GT), col = NA) +
+  geom_point(aes(pos, sample, fill = GT, col = GT), shape = 22, size = 3) +
+  # facet_grid(COUNTRY+ocean+Population~., scale = "free_y", space = "free_y",switch = "y") +
+  facet_nested(Ecotype+Population~., scale = "free_y", space = "free_y",switch = "y",
+                labeller = label_wrap_gen(width = 10)) +
+  scale_fill_gradient2(low = "#1E88E5", high = "#FFC107", mid = "#D81B60", midpoint=1, name =  "GT") +
+  scale_color_gradient2(low = "#1E88E5", high = "#FFC107", mid = "#D81B60", midpoint=1, name =  "GT") +
+  theme_classic() +
+  scale_x_continuous(expand = c(0,0)) +
+  theme(legend.position = "top", panel.spacing.y = unit(0,'lines'), panel.spacing.x = unit(0.5,'lines'),
+        legend.frame = element_rect(colour="black"),
+        legend.ticks = element_line(colour="black"),
+        axis.title.y.right = element_blank(),                # hide right axis title
+        axis.text.y.right = element_blank(),                 # hide right axis labels
+        axis.ticks.y = element_blank(),                   # hide left/right axis ticks  
+        # axis.text.y = element_blank(),                    # hide left/right axis ticks
+        axis.title.y = element_blank(), 
+        # axis.text.y = element_text(margin = margin(r = 0), size = 5),  # move left axis labels closer to axis 
+        strip.text.y.left = element_text(angle = 0),
+        strip.background = element_rect(color = "black", size = 0.5),
+        panel.background = element_rect(fill = "grey90", color = "black", size = 0.5))
+
+ggsave(paste0("test.png"), GT.plot, width = 30, height = 30)
+ggsave(paste0(outdir,"/geno_type_atlantic.png"), GT.plot, width = 30, height = 30)
+ggsave(paste0(outdir,"/geno_type_atlantic.pdf"), GT.plot, width = 30, height = 30)
+
 ### Fst ###
 library(hierfstat)
 
@@ -868,7 +914,7 @@ write.table(file = paste0(outdir,"/atp1a1a_t1_Fst.txt"), x = as.matrix(pop.diff)
 ### Write out phyfile
 #Replacing  homozygous and heterozygous calls with IUPAC ambiguity codes,
 # Extract atp1a1a genotype
-gt.apt1a1a <- extract.gt(vcf.atp1a1a[is.polymorphic(vcf.atp1a1a, na.omit = T),], element = "GT", return.alleles = T)
+gt.apt1a1a <- extract.gt(vcf.atp1a1a[!vcfR::is.indel(vcf.atp1a1a),], element = "GT", return.alleles = T) # [is.polymorphic(vcf.atp1a1a, na.omit = T),]
 # Remove non Uist samples
 gt.apt1a1a <- gt.apt1a1a[,colnames(gt.apt1a1a)%in%(seq_data$individual[seq_data$Region=="Uist"])]
 # Remove high heterozygous individuals
@@ -876,25 +922,25 @@ gt.apt1a1a <- gt.apt1a1a[,!colnames(gt.apt1a1a)%in%high.het.ind]
 # Remove high missing samples
 gt.apt1a1a <- gt.apt1a1a[,!colnames(gt.apt1a1a)%in%high.cov.ind]
 
+gt.apt1a1a[toupper(gt.apt1a1a)=="A/A"] <- "A"
+gt.apt1a1a[toupper(gt.apt1a1a)=="T/T"] <- "T"
+gt.apt1a1a[toupper(gt.apt1a1a)=="G/G"] <- "G"
+gt.apt1a1a[toupper(gt.apt1a1a)=="C/C"] <- "C"
+gt.apt1a1a[toupper(gt.apt1a1a)=="A/G"] <- "R"
+gt.apt1a1a[toupper(gt.apt1a1a)=="G/A"] <- "R"
+gt.apt1a1a[toupper(gt.apt1a1a)=="C/T"] <- "Y"
+gt.apt1a1a[toupper(gt.apt1a1a)=="T/C"] <- "Y"
+gt.apt1a1a[toupper(gt.apt1a1a)=="A/C"] <- "M"
+gt.apt1a1a[toupper(gt.apt1a1a)=="C/A"] <- "M"
+gt.apt1a1a[toupper(gt.apt1a1a)=="G/T"] <- "K"
+gt.apt1a1a[toupper(gt.apt1a1a)=="T/G"] <- "K"
+gt.apt1a1a[toupper(gt.apt1a1a)=="C/G"] <- "S"
+gt.apt1a1a[toupper(gt.apt1a1a)=="G/C"] <- "S"
+gt.apt1a1a[toupper(gt.apt1a1a)=="A/T"] <- "W"
+gt.apt1a1a[toupper(gt.apt1a1a)=="T/A"] <- "W"
+gt.apt1a1a[toupper(gt.apt1a1a)=="."] <- "-"
 
-gt.apt1a1a[gt.apt1a1a=="A/A"] <- "A"
-gt.apt1a1a[gt.apt1a1a=="T/T"] <- "T"
-gt.apt1a1a[gt.apt1a1a=="G/G"] <- "G"
-gt.apt1a1a[gt.apt1a1a=="C/C"] <- "C"
-gt.apt1a1a[gt.apt1a1a=="A/G"] <- "R"
-gt.apt1a1a[gt.apt1a1a=="G/A"] <- "R"
-gt.apt1a1a[gt.apt1a1a=="C/T"] <- "Y"
-gt.apt1a1a[gt.apt1a1a=="T/C"] <- "Y"
-gt.apt1a1a[gt.apt1a1a=="A/C"] <- "M"
-gt.apt1a1a[gt.apt1a1a=="C/A"] <- "M"
-gt.apt1a1a[gt.apt1a1a=="G/T"] <- "K"
-gt.apt1a1a[gt.apt1a1a=="T/G"] <- "K"
-gt.apt1a1a[gt.apt1a1a=="C/G"] <- "S"
-gt.apt1a1a[gt.apt1a1a=="G/C"] <- "S"
-gt.apt1a1a[gt.apt1a1a=="A/T"] <- "W"
-gt.apt1a1a[gt.apt1a1a=="T/A"] <- "W"
-gt.apt1a1a[gt.apt1a1a=="."] <- "-"
-
+ape::write.dna(t(gt.apt1a1a), file = paste0(outdir,"/stickleback_SNPs.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2_atp1a1a.homoInd.fa"), format ="fasta")
 # Check none of the SNPs are entirely heterozgous and remove them if they are
 no.longer.poly <- apply(gt.apt1a1a, MARGIN = 1, function(x) length(unique(x[x!="-"]))>1)
 gt.apt1a1a <- gt.apt1a1a[no.longer.poly,]

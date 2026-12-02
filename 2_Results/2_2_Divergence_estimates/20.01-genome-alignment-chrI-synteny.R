@@ -16,7 +16,6 @@ paf.file <- args[1]
 setwd(dirname(paf.file))
 paf.name <- gsub(".paf.gz", "", basename(paf.file))
 
-
 #import alignments (note that there are also options import.blast and import.nucmer if you used those tools)
 paf <- import.paf(paf.file)
 # Remove contigs below 5kbp
@@ -28,19 +27,42 @@ paf$ref.chr <- factor(
        pattern = "chr", ""),
   levels = gsub(x = chr$Sequence.name, "chr", ""))
 
+paf_plot <- ggplot(paf) +
+  geom_point(aes(x = Rstart, y = Qstart, col = query, group = query), show.legend = F, shape  = 1) +
+  geom_point(aes(x = Rend, y = Qend, col = query, group = query), show.legend = F, shape  = 1) +
+  geom_segment(aes(x = Rstart, y = Qstart, xend = Rend, yend = Qend, col = query, group = query), linewidth = 1,
+               lineend = "round", show.legend = F) +
+  # geom_vline(xintercept = c(26500000, 27130000)) +
+  theme_bw() +
+  facet_grid(.~ref.chr, scales = "free", space = "free") +
+  ggtitle(paf.name)
+
+ggsave(paste0(paf.name, "_alignment.png"), paf_plot, width = 20)
+
 # Which contigs line up with chrI inversion
 paf_inv1 <- paf %>% filter(ref.chr == "I") %>%
   rowwise() %>% 
   filter(any(between(Rstart:Rend, 26500000, 27130000)))
 
 # Plot region around inversion on chromosome I
-paf_inv1_plot <- ggplot(paf_inv1) +
+paf_chr1_plot <- ggplot(paf %>% filter(ref.chr == "I")) +
+  geom_segment(aes(x = Rstart, y = Qstart, xend = Rend, yend = Qend, col = query, group = query), linewidth = 2,
+               show.legend = F) +
   geom_vline(xintercept = c(26500000, 27130000)) +
-  geom_segment(aes(x = Rstart, y = Qstart, xend = Rend, yend = Qend, col = query, group = query), linewidth = 2) +
   theme_bw() +
   ggtitle(paf.name)
 
-ggsave(paste0(paf.name, "_chrI_inv_contigs.png"), paf_inv1_plot)
+
+# Plot region around inversion on chromosome I
+paf_inv1_plot <- ggplot(paf_inv1) +
+  geom_vline(xintercept = c(26500000, 27130000)) +
+  geom_segment(aes(x = Rstart, y = Qstart, xend = Rend, yend = Qend, col = query, group = query), 
+               linewidth = 1, lineend = "round") +
+  # scale_x_continuous(limits = c(26500000, 27130000), oob = scales::oob_keep) +
+  theme_bw() +
+  ggtitle(paf.name)
+
+ggsave(paste0(paf.name, "_chrI_inv_contigs.png"), paf_chr1_plot + paf_inv1_plot, width = 10)
 
 # Where on the aligned strand does the inversion region start
 paf_chrI_inv_contigs <- paf_inv1 %>% 

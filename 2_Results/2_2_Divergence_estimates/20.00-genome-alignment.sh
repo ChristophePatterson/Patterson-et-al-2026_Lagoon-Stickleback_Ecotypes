@@ -31,7 +31,8 @@ source "/gpfs01/home/${USER}/.bashrc"
 ###     bcftools\
 ###     bcftools\
 ###     bedtools\
-###     blast
+###     blast\
+###     gnuplot
 
 conda activate synteny-env
 
@@ -125,7 +126,15 @@ do
               print subseq
       }
   }' "${!asm}" > "$wkdir/${asm}_ChrI_Inv.fa"
+  # Print how many contigs and how long they are and how much missing data is within them
 done
+
+# Calculate how many missing sites are within the extracted region
+for asm in FRESHWATER DUIN_hap1 DUIN_hap2 SCAD DUIN_ONT DTOL NID SYL
+do
+  bioawk -v ASM="$asm" -c fastx '{print ASM, $name, length($seq), gsub(/[Nn]/, "", $seq)}' "$wkdir/${asm}_ChrI_Inv.fa"
+done
+
 # Extract just chromsome I from
 # Approx position of inversion CM102076.1 26500000, 27130000
 # We can swap out all regions outside of the region of interest by replacing them with N's
@@ -144,10 +153,23 @@ BEGIN {
         gsub(/./, "N", right);
         print ">" $name "\n" left mid right
     }
-}' "$MARINE" > "$wkdir/MARINE_ChrInv.fa"
+}' "$MARINE" > "$wkdir/MARINE_ChrI_Inv_wN.fa"
+
+# Create fasta of Marine which is just the inversion region
+bioawk -c fastx '
+BEGIN {
+    start = 26500000;
+    end = 27200000;
+}
+{
+    if ($name == "CM102076.1") {
+        mid  = substr($seq, start, end - start + 1);
+        print ">" $name "\n" mid
+    }
+}' "$MARINE" > "$wkdir/MARINE_ChrI_Inv.fa"
 
 
-# bioawk -c fastx '$name == "CM102076.1" {print ">"$name"\n"$seq}' $MARINE > $wkdir/MARINE_ChrInv.fa
+# bioawk -c fastx '$name == "CM102076.1" {print ">"$name"\n"$seq}' $MARINE > $wkdir/MARINE_ChrI_Inv_wN.fa
 
 # Make folder
 mkdir -p "$wkdir/syri"
@@ -166,7 +188,7 @@ run_syri() {
         -l 20 \
         -c 65 \
         -b 500 \
-        "$wkdir/MARINE_ChrInv.fa" \
+        "$wkdir/MARINE_ChrI_Inv-wN.fa" \
         "$query" \
         -p "$wkdir/$prefix"
 
@@ -181,7 +203,7 @@ run_syri() {
     syri \
         -c "$wkdir/${prefix}.coords" \
         -d "$wkdir/${prefix}.filter.delta" \
-        -r "$wkdir/MARINE_ChrInv.fa" \
+        -r "$wkdir/MARINE_ChrI_Inv_wN.fa" \
         -q "$query" \
         --dir "$wkdir/syri" \
         --prefix "${prefix}_Sen"
@@ -255,10 +277,31 @@ bcftools merge -m snps -0 $wkdir/syri/MARINE_FRESHWATER_syri.bcf $wkdir/syri/MAR
     bcftools view -v snps -t CM102076.1:26500000-27200000 | \
     bcftools view -T ^$wkdir/syri/Non_homologous_regions.bed -Ob -o $wkdir/syri/genome_compare.bcf
 bcftools index -f $wkdir/syri/genome_compare.bcf
+# Convert to vcf to increase programs that can use it
+bcftools view -Oz -o $wkdir/syri/genome_compare.vcf.gz $wkdir/syri/genome_compare.bcf
 
-bcftools view -t CM102076.1:26500000-27200000 -Ob -o $wkdir/syri/species_pairs_chrI_inv.bcf /gpfs01/home/mbzcp2/data/sticklebacks/vcfs/GCA_046562415.1_Duke_GAcu_1.0_genomic/ploidy_aware_HWEPops_MQ10_BQ20/stickleback.bcf
-bcftools index -f $wkdir/syri/species_pairs_chrI_inv.bcf
-bcftools merge -m snps $wkdir/syri/species_pairs_chrI_inv.bcf $wkdir/syri/genome_compare.bcf | bcftools view -Oz -o $wkdir/syri/genome_compare_wSpPairs.vcf.gz
+# Species pairs data
+SpPairs=/gpfs01/home/mbzcp2/data/sticklebacks/vcfs/GCA_046562415.1_Duke_GAcu_1.0_genomic/ploidy_aware_HWEPops_MQ10_BQ20/stickleback_all.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2.vcf.gz
+bcftools view -t CM102076.1:26500000-27200000 -Ob -o $wkdir/syri/species_pairs_chrI_inv_HQ.bcf $SpPairs
+bcftools index -f $wkdir/syri/species_pairs_chrI_inv_HQ.bcf
+bcftools merge -m snps $wkdir/syri/genome_compare.bcf $wkdir/syri/species_pairs_chrI_inv_HQ.bcf | bcftools view -Oz -o $wkdir/syri/genome_compare_wSpPairs_HQ.vcf.gz
+
+SpPairs=/gpfs01/home/mbzcp2/data/sticklebacks/vcfs/GCA_046562415.1_Duke_GAcu_1.0_genomic/ploidy_aware_HWEPops_MQ10_BQ20/stickleback.bcf
+bcftools view -t CM102076.1:26500000-27200000 -Ob -o $wkdir/syri/species_pairs_chrI_inv_LQ.bcf $SpPairs
+bcftools index -f $wkdir/syri/species_pairs_chrI_inv_LQ.bcf
+bcftools merge -m snps $wkdir/syri/genome_compare.bcf $wkdir/syri/species_pairs_chrI_inv_LQ.bcf | bcftools view -Oz -o $wkdir/syri/genome_compare_wSpPairs_LQ.vcf.gz
+
+### Extract sequences of HDR
+seqkit subseq --bed <(awk -v OFS="\t" '$11=="HDR" && $8-$7 >= 1000 {print $6, $7-10000, $8+10000}' $wkdir/syri/MARINE_DTOL_Sensyri.out) "$wkdir/DTOL_ChrI_Inv.fa" > "$wkdir/DTOL_ChrI_Inv_HDR.fa"
+seqkit subseq --bed <(awk -v OFS="\t" '$11=="HDR" && $8-$7 >= 1000 {print $1, $2-10000, $3+10000}' $wkdir/syri/MARINE_DTOL_Sensyri.out) $wkdir/MARINE_ChrI_Inv_wN.fa > "$wkdir/MARINE_ChrI_Inv_HDR.fa"
+
+nucmer "$wkdir/MARINE_ChrI_Inv_HDR.fa" "$wkdir/DTOL_ChrI_Inv_HDR.fa" -p "$wkdir/MARINE_DTOL_ChrI_Inv_HDR"
+mummerplot -t svg --layout "$wkdir/MARINE_DTOL_ChrI_Inv_HDR.delta" -p "$wkdir/MARINE_DTOL_ChrI_Inv_HDR"
+nucmer "$wkdir/DTOL_ChrI_Inv_HDR.fa" "$wkdir/MARINE_ChrI_Inv_HDR.fa" -p "$wkdir/DTOL_MARINE_ChrI_Inv_HDR"
+mummerplot -t svg --layout "$wkdir/DTOL_MARINE_ChrI_Inv_HDR.delta" -p "$wkdir/DTOL_MARINE_ChrI_Inv_HDR"
+
+nucmer $MARINE "$wkdir/DTOL_ChrI_Inv_HDR.fa" -p "$wkdir/MARINE_DTOL_ChrI_Inv_HDR"
+mummerplot -t svg --layout "$wkdir/MARINE_DTOL_ChrI_Inv_HDR.delta" -p "$wkdir/MARINE_DTOL_ChrI_Inv_HDR"
 
 
 #### MARINE_CDS=/gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCA_046562415.1_Duke_GAcu_1.0_genomic_functional_annotation/GCA_046562415.1_Duke_GAcu_1.0_genomic_CDS.fa
@@ -282,3 +325,4 @@ bcftools merge -m snps $wkdir/syri/species_pairs_chrI_inv.bcf $wkdir/syri/genome
 #### # Extract the sequences from the DUIN hap1 genome
 #### bedtools getfasta -fi $DUIN_hap1 -bed $wkdir/DUIN_Hap1_atp1a1a.blast.merged.bed > $wkdir/DUIN_Hap1_atp1a1a.blast.merged.sorted.fa
 #### 
+
