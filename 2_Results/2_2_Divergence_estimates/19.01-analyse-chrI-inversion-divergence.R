@@ -633,10 +633,6 @@ ggsave(paste0(outdir,"/atp1a1a_t1_genotype.png"),
 
 gene.df <- as.data.table(gene.bed[gene.bed$type=="gene",])
 ## Add in regions that show variability across all ecotypes
-gene.df <- rbind(gene.df,
-            data.frame(chr = "CM102076.1", start = 26865000, end = 26895000, 
-                          type = "region", Duke.gene = "DC3", transcript.id = NA, gene = "DC3",
-                          seg.len = 26895000-26865000, mid = 26865000+(26895000-26865000)/2, gene.col = "A", track = 1, Ecotype = "gene", Population = ""))
 
 gene.calcs <- map2_dfr(
     gene.df$chr, seq_len(nrow(gene.df)),
@@ -827,28 +823,32 @@ nj.gene.plots.comb <- wrap_plots(nj.plots, guides = "collect", widths = 1, heigh
 nj.gene.plots.comb_wrapped <- wrap_elements(nj.gene.plots.comb)
 
 # 3. Combine your top plot with the wrapped lower element and save
+gene.df <- rbind(gene.df,
+            data.frame(chr = "CM102076.1", start = 26865000, end = 26895000, 
+                          type = "region", Duke.gene = "DC3", transcript.id = NA, gene = "DC3",
+                          seg.len = 26895000-26865000, mid = 26865000+(26895000-26865000)/2, gene.col = "A", track = 1, Ecotype = "gene", Population = ""))
 
 mds_chrI_inv_genes_DC3 <- mds_chrI_inv_genes + 
   geom_segment(data = gene.df[gene.df$gene=="DC3",], aes(x = as.numeric(start), xend = end, y = 0, col = gene.col), linewidth = 1, show.legend = F) +
   geom_text(data = gene.df[gene.df$gene=="DC3",], aes(x = as.numeric(mid), y = -track*1.5, label = gene), size = 4, show.legend = F)
 
 ggsave("test.png", 
-       (mds_chrI_inv_genes_DC3 / nj.gene.plots.comb_wrapped + plot_layout(heights = c(6, 2))) + 
+       (mds_chrI_inv_genes / nj.gene.plots.comb_wrapped + plot_layout(heights = c(6, 2))) + 
        plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")", theme = theme(plot.tag = element_text(size = 16))), 
        width = 15, height = 16)
        
 ggsave(paste0(outdir,"/chrI_inv_mds_and_gene-njtree.png"),
-       (mds_chrI_inv_genes_DC3 / nj.gene.plots.comb_wrapped + plot_layout(heights = c(6, 2))) + 
+       (mds_chrI_inv_genes / nj.gene.plots.comb_wrapped + plot_layout(heights = c(6, 2))) + 
        plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")", theme = theme(plot.tag = element_text(size = 16))), 
        width = 15, height = 16)
 
 ggsave(paste0(outdir,"/chrI_inv_mds_and_gene-njtree.tiff"),
-       (mds_chrI_inv_genes_DC3 / nj.gene.plots.comb_wrapped + plot_layout(heights = c(6, 2))) + 
+       (mds_chrI_inv_genes / nj.gene.plots.comb_wrapped + plot_layout(heights = c(6, 2))) + 
        plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")", theme = theme(plot.tag = element_text(size = 16))), 
        width = 15, height = 16)
 
 ggsave(paste0(outdir,"/chrI_inv_mds_and_gene-njtree.pdf"),
-       (mds_chrI_inv_genes_DC3 / nj.gene.plots.comb_wrapped + plot_layout(heights = c(6, 2))) + 
+       (mds_chrI_inv_genes / nj.gene.plots.comb_wrapped + plot_layout(heights = c(6, 2))) + 
        plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")", theme = theme(plot.tag = element_text(size = 16))), 
        width = 15, height = 16)
 
