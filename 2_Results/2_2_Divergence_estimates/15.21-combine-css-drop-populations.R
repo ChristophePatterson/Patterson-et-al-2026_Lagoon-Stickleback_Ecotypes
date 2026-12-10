@@ -1,7 +1,8 @@
 ## devtools::install_github("jdstorey/qvalue")
-
+.libPaths(c("/gpfs01/home/mbzcp2/R/x86_64-pc-linux-gnu-library/4.5.1", .libPaths()))
 ## Run this code as
-# module load R-uoneasy/4.2.1-foss-2022a
+# module load R-uoneasy/4.5.1-gfbf-2025a
+# module load R-bundle-CRAN/2025.10-foss-2025a
 # Rscript /gpfs01/home/mbzcp2/code/Github/stickleback-Uist-species-pairs/2_Results/2_2_Divergence_estimates/15.21-combine-css-drop-populations.R &> /gpfs01/home/mbzcp2/data/sticklebacks/results/GCA_046562415.1_Duke_GAcu_1.0_genomic/ploidy_aware_HWEPops_MQ10_BQ20/sliding-window/CSS/dropPops/DropPops_combined_log.txt
 
 library(qvalue)
@@ -879,11 +880,53 @@ CSS.wide$Overlap.Roberts[queryHits(findOverlaps(CSS.wide_ranges, Roberts_2021_ra
 CSS.wide %>%
   write.table(file = paste0(CSS.dir, "/stickleback.dropPops.", CSS.run,"_CSS_all_sig_combine_with_overlaps.csv"), row.names = F, quote = F, sep = ",")
 
-## Calc Venn Overlaps
-venn.list <- list(This_study = CSS.wide$start.cum[CSS.wide$all.sig.qvalue.0001],
-                  Jones_et_al_2012 = CSS.wide$start.cum[CSS.wide$Overlap.Jones2012],
-                  Roberts_et_al_2021 = CSS.wide$start.cum[CSS.wide$Overlap.Roberts])
 
+CSS.wide.simple <- CSS.wide %>% ungroup %>% select(chr, start, end, start.cum, end.cum, all.sig.qvalue.0001, Overlap.Jones2012, Overlap.Roberts) %>%
+  filter(!is.na(all.sig.qvalue.0001))
+
+n.wnd <- length(CSS.wide.simple$start)
+n.perm <- 10000
+n.sig <- sum(CSS.wide.simple$all.sig.qvalue.0001)
+
+# Extract overlap vectors
+jones <- CSS.wide.simple$Overlap.Jones2012
+roberts <- CSS.wide.simple$Overlap.Roberts
+
+# Run permutations
+perm.regions <- t(replicate(n.perm, {
+  idx <- sample.int(n.wnd, n.sig)
+  c(
+    perm.overlaps.Jones = sum(jones[idx]),
+    perm.overlaps.Roberts = sum(roberts[idx])
+  )
+}))
+
+# Convert to data frame
+perm.regions <- data.frame(
+  i.perm = seq_len(n.perm),
+  perm.regions
+)
+
+perm.plot.J <- ggplot(perm.regions.df, aes(x = perm.overlaps.Jones.perc)) +
+   geom_histogram(aes(y = after_stat(count / sum(count))), bins = 100) +
+   geom_vline(xintercept = sum(CSS.wide.simple$all.sig.qvalue.0001 & CSS.wide.simple$Overlap.Jones2012)/sum(CSS.wide.simple$Overlap.Jones2012)) +
+   geom_point(aes(x = sum(CSS.wide.simple$all.sig.qvalue.0001 & CSS.wide.simple$Overlap.Jones2012)/sum(CSS.wide.simple$Overlap.Jones2012), y = 0.75), size = 8, shape = 18) + 
+   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Percentage of observations in random permutations") +
+   scale_x_continuous(name = "Number of Overlaps with Jones et al 2012")
+
+perm.plot.R <- ggplot(perm.regions.df, aes(x = perm.overlaps.Roberts.perc)) +
+   geom_histogram(aes(y = after_stat(count / sum(count))), bins = 100) +
+   geom_vline(xintercept = sum(CSS.wide.simple$all.sig.qvalue.0001 & CSS.wide.simple$Overlap.Roberts)/sum(CSS.wide.simple$Overlap.Roberts)) +
+   geom_point(aes(x = sum(CSS.wide.simple$all.sig.qvalue.0001 & CSS.wide.simple$Overlap.Roberts)/sum(CSS.wide.simple$Overlap.Roberts), y = 0.75), size = 8, shape = 18) + 
+   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Percentage of observations in random permutations") +
+   scale_x_continuous(name = "Number of Overlaps with Roberts-Kingman et al 2012")
+   
+ggsave("test.png", (perm.plot.J / perm.plot.R) & theme_bw(), width = 10)
+
+## Calc Venn Overlaps
+venn.list <- list(This_study = CSS.wide$start.cum[CSS.wide$all.sig.qvalue.0001&!is.na(CSS.wide$all.sig.qvalue.0001)],
+                  Jones_et_al_2012 = CSS.wide$start.cum[CSS.wide$Overlap.Jones2012&!is.na(CSS.wide$all.sig.qvalue.0001)],
+                  Roberts_et_al_2021 = CSS.wide$start.cum[CSS.wide$Overlap.Roberts&!is.na(CSS.wide$all.sig.qvalue.0001)])
 
 print("XXXXXXX PRINT STATS XXXXXXXX")
 print("How many 2500 window were significant in Jones and this study")
@@ -893,6 +936,8 @@ length(CSS.wide$start.cum[CSS.wide$Overlap.Roberts&!is.na(CSS.wide$all.sig.qvalu
 
 # Create plot
 pVenn <- ggVennDiagram(venn.list) + scale_fill_gradient(low="grey90",high = "red") + theme(legend.position = "none")
+
+ggsave("test.png", pVenn, width = 19, height = 10)
 
 
 ## Venn Diagram for each individual dropped population

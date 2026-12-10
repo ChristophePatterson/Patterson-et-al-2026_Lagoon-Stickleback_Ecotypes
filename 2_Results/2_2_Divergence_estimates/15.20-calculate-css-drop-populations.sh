@@ -32,7 +32,8 @@ source /gpfs01/home/${USER}/.bashrc
 module purge 
 conda activate bcftools-env
 # Load R
-module load R-uoneasy/4.2.1-foss-2022a
+module load R-uoneasy/4.5.1-gfbf-2025a
+module load R-bundle-CRAN/2025.10-foss-2025a
 
 # set variables
 wkdir=/gpfs01/home/mbzcp2/data/sticklebacks

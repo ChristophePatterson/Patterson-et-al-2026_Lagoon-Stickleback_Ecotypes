@@ -1,0 +1,293 @@
+Checklist	ERC000011:1.6	ENA default sample checklist						
+tax_id	scientific_name	sample_alias	sample_title	sample_description	lat_lon	collection date	geographic location (country and/or sea)	ecotype
+#units								
+69293	Gasterosteus aculeatus	Uist22500	Uist22500	REIV	"57.6119853,-7.515010781"	2022-05-15	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22501	Uist22501	REIV	"57.6119853,-7.515010781"	2022-05-15	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22502	Uist22502	REIV	"57.6119853,-7.515010781"	2022-05-15	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22503	Uist22503	REIV	"57.6119853,-7.515010781"	2022-05-15	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22504	Uist22504	REIV	"57.6119853,-7.515010781"	2022-05-15	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22505	Uist22505	REIV	"57.6119853,-7.515010781"	2022-05-15	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22506	Uist22506	REIV	"57.6119853,-7.515010781"	2022-05-15	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22507	Uist22507	REIV	"57.6119853,-7.515010781"	2022-05-15	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22508	Uist22508	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22509	Uist22509	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22510	Uist22510	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22511	Uist22511	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22512	Uist22512	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22513	Uist22513	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22514	Uist22514	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22515	Uist22515	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22516	Uist22516	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22517	Uist22517	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22518	Uist22518	REIV	"57.6119853,-7.515010781"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22519	Uist22519	REIV	"57.6119853,-7.515010781"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22520	Uist22520	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22521	Uist22521	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22522	Uist22522	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22523	Uist22523	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22524	Uist22524	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22525	Uist22525	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22526	Uist22526	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22527	Uist22527	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22528	Uist22528	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22529	Uist22529	OLAV	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22531	Uist22531	OLST	"57.65294316,-7.442335989"	2022-05-16	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22533	Uist22533	OLST	"57.65294316,-7.442335989"	2022-05-16	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22534	Uist22534	OLST	"57.65294316,-7.442335989"	2022-05-16	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22535	Uist22535	OLST	"57.65294316,-7.442335989"	2022-05-16	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22536	Uist22536	OLST	"57.65294316,-7.442335989"	2022-05-16	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22537	Uist22537	OLST	"57.65294316,-7.442335989"	2022-05-16	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22538	Uist22538	OLST	"57.65294316,-7.442335989"	2022-05-16	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22539	Uist22539	OLST	"57.65294316,-7.442335989"	2022-05-16	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22540	Uist22540	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22541	Uist22541	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22542	Uist22542	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22543	Uist22543	OLAM	"57.65065047,-7.45374268"	2022-05-16	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22544	Uist22544	CLAM	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22545	Uist22545	CLAM	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22546	Uist22546	CLAM	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22547	Uist22547	CLAM	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22548	Uist22548	CLAM	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22549	Uist22549	CLAM	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22550	Uist22550	CLAM	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22552	Uist22552	CLAM	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22553	Uist22553	CLAM	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22554	Uist22554	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22555	Uist22555	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22556	Uist22556	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22557	Uist22557	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22558	Uist22558	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22559	Uist22559	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22560	Uist22560	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22561	Uist22561	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22562	Uist22562	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22563	Uist22563	CLAC	"57.63778118,-7.418245447"	2022-05-17	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22564	Uist22564	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22565	Uist22565	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22566	Uist22566	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22567	Uist22567	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22568	Uist22568	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22569	Uist22569	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22570	Uist22570	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22571	Uist22571	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22572	Uist22572	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22573	Uist22573	SANN	"57.58533297,-7.465720497"	2022-05-17	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22574	Uist22574	TROS	"57.58487892,-7.41370715"	2022-05-18	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22575	Uist22575	TROS	"57.58487892,-7.41370715"	2022-05-18	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22576	Uist22576	TROS	"57.58487892,-7.41370715"	2022-05-18	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22577	Uist22577	TROS	"57.58487892,-7.41370715"	2022-05-18	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22578	Uist22578	TROS	"57.58487892,-7.41370715"	2022-05-18	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22581	Uist22581	TROS	"57.58487892,-7.41370715"	2022-05-18	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22586	Uist22586	TRST	NA	2022-05-18	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22587	Uist22587	TRST	NA	2022-05-18	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22588	Uist22588	TRST	NA	2022-05-18	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22589	Uist22589	TRST	NA	2022-05-18	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22590	Uist22590	TRST	NA	2022-05-18	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22600	Uist22600	LUIB	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22601	Uist22601	LUIB	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22602	Uist22602	LUIB	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22604	Uist22604	LUIB	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22605	Uist22605	LUIB	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22606	Uist22606	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22607	Uist22607	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22608	Uist22608	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22609	Uist22609	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22610	Uist22610	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22611	Uist22611	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22612	Uist22612	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22613	Uist22613	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22614	Uist22614	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22615	Uist22615	LUIM	"57.55479478,-7.317150896"	2022-05-18	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22616	Uist22616	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22617	Uist22617	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22618	Uist22618	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22619	Uist22619	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22620	Uist22620	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22621	Uist22621	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22622	Uist22622	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22623	Uist22623	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22624	Uist22624	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22625	Uist22625	DUIM	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22626	Uist22626	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22627	Uist22627	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22628	Uist22628	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22629	Uist22629	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22630	Uist22630	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22631	Uist22631	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22632	Uist22632	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22633	Uist22633	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22634	Uist22634	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22635	Uist22635	DUIN	"57.64635875,-7.214768757"	2022-05-19	United Kingdom	resi
+69293	Gasterosteus aculeatus	Uist22636	Uist22636	AbBh	"57.56987657,-7.300932974"	2022-05-19	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22637	Uist22637	AbBh	"57.56987657,-7.300932974"	2022-05-19	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22638	Uist22638	AbBh	"57.56987657,-7.300932974"	2022-05-19	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22639	Uist22639	AbBh	"57.56987657,-7.300932974"	2022-05-19	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22640	Uist22640	AbBh	"57.56987657,-7.300932974"	2022-05-19	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22641	Uist22641	AbBh	"57.56987657,-7.300932974"	2022-05-19	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22642	Uist22642	BHAR	"57.57366423,-7.296460239"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22643	Uist22643	BHAR	"57.57366423,-7.296460239"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22644	Uist22644	BHAR	"57.57366423,-7.296460239"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22645	Uist22645	BHAR	"57.57366423,-7.296460239"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22646	Uist22646	BHAR	"57.57366423,-7.296460239"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22647	Uist22647	BHAR	"57.57366423,-7.296460239"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22648	Uist22648	BHAR	"57.57366423,-7.296460239"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22649	Uist22649	BHAR	"57.57366423,-7.296460239"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22651	Uist22651	BHAR	"57.57366423,-7.296460239"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22652	Uist22652	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22653	Uist22653	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22654	Uist22654	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22655	Uist22655	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22656	Uist22656	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22657	Uist22657	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22658	Uist22658	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22659	Uist22659	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22660	Uist22660	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22661	Uist22661	CHRU	"57.59131114,-7.196813255"	2022-05-19	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22662	Uist22662	MAIG	"57.59550886,-7.204117047"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22663	Uist22663	MAIG	"57.59550886,-7.204117047"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22664	Uist22664	MAIG	"57.59550886,-7.204117047"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22665	Uist22665	MAIG	"57.59550886,-7.204117047"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22666	Uist22666	MAIG	"57.59550886,-7.204117047"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22667	Uist22667	MAIG	"57.59550886,-7.204117047"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22668	Uist22668	MAIG	"57.59550886,-7.204117047"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22669	Uist22669	MAIG	"57.59550886,-7.204117047"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22672	Uist22672	IALA	"57.61972994,-7.205911902"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22673	Uist22673	IALA	"57.61972994,-7.205911902"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22674	Uist22674	IALA	"57.61972994,-7.205911902"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22676	Uist22676	IALA	"57.61972994,-7.205911902"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22678	Uist22678	IALA	"57.61972994,-7.205911902"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22680	Uist22680	IALA	"57.61972994,-7.205911902"	2022-05-20	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22684	Uist22684	BUAI	"57.64615282,-7.197957044"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22685	Uist22685	BUAI	"57.64615282,-7.197957044"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22686	Uist22686	BUAI	"57.64615282,-7.197957044"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22687	Uist22687	BUAI	"57.64615282,-7.197957044"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22688	Uist22688	BUAI	"57.64615282,-7.197957044"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22690	Uist22690	BUAI	"57.64615282,-7.197957044"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22692	Uist22692	CAIG	"57.6335266,-7.110592243"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22693	Uist22693	CAIG	"57.6335266,-7.110592243"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22694	Uist22694	CAIG	"57.6335266,-7.110592243"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22695	Uist22695	CAIG	"57.6335266,-7.110592243"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22696	Uist22696	CAIG	"57.6335266,-7.110592243"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22697	Uist22697	CAIG	"57.6335266,-7.110592243"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22700	Uist22700	CAIG	"57.6335266,-7.110592243"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22701	Uist22701	CAIG	"57.6335266,-7.110592243"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22702	Uist22702	SCAD	"57.57761716,-7.223331639"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22703	Uist22703	SCAD	"57.57761716,-7.223331639"	2022-05-21	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22712	Uist22712	CEIT	"57.57795161,-7.258556668"	2022-05-23	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22713	Uist22713	CEIT	"57.57795161,-7.258556668"	2022-05-23	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22714	Uist22714	CEIT	"57.57795161,-7.258556668"	2022-05-23	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22715	Uist22715	CEIT	"57.57795161,-7.258556668"	2022-05-23	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22716	Uist22716	CEIT	"57.57795161,-7.258556668"	2022-05-23	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22718	Uist22718	CEIT	"57.57795161,-7.258556668"	2022-05-23	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22719	Uist22719	CEIT	"57.57795161,-7.258556668"	2022-05-23	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22720	Uist22720	CEIT	"57.57795161,-7.258556668"	2022-05-23	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22721	Uist22721	CEIT	"57.57795161,-7.258556668"	2022-05-23	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22722	Uist22722	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22723	Uist22723	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22724	Uist22724	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22725	Uist22725	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22726	Uist22726	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22727	Uist22727	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22728	Uist22728	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22729	Uist22729	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22730	Uist22730	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22731	Uist22731	TORM	"57.56456259,-7.320253225"	2022-05-24	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22732	Uist22732	TOST	NA	2022-05-24	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22733	Uist22733	TOST	NA	2022-05-24	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22734	Uist22734	TOST	NA	2022-05-24	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22735	Uist22735	TOST	NA	2022-05-24	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22736	Uist22736	TOST	NA	2022-05-24	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22737	Uist22737	TOST	NA	2022-05-24	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22738	Uist22738	TOST	NA	2022-05-24	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22739	Uist22739	TOST	NA	2022-05-24	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22740	Uist22740	TOST	NA	2022-05-24	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22741	Uist22741	BHRU	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22746	Uist22746	BHRU	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22747	Uist22747	BHRU	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22748	Uist22748	BHRU	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22749	Uist22749	BHRU	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22750	Uist22750	BHRU	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22751	Uist22751	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22752	Uist22752	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22753	Uist22753	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22754	Uist22754	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22755	Uist22755	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22756	Uist22756	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22757	Uist22757	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22758	Uist22758	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22759	Uist22759	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22760	Uist22760	BHST	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	st
+69293	Gasterosteus aculeatus	Uist22761	Uist22761	HOST	"57.62402336,-7.486644851"	2022-05-26	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22762	Uist22762	HOST	"57.62402336,-7.486644851"	2022-05-26	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22765	Uist22765	HOST	"57.62402336,-7.486644851"	2022-05-26	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22766	Uist22766	HOST	"57.62402336,-7.486644851"	2022-05-26	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22767	Uist22767	HOST	"57.62402336,-7.486644851"	2022-05-26	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22768	Uist22768	HOST	"57.62402336,-7.486644851"	2022-05-26	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22769	Uist22769	HOST	"57.62402336,-7.486644851"	2022-05-26	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22770	Uist22770	HOST	"57.62402336,-7.486644851"	2022-05-26	United Kingdom	fw
+69293	Gasterosteus aculeatus	Uist22CLAM1	Uist22CLAM1	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22CLAM10	Uist22CLAM10	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22CLAM2	Uist22CLAM2	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22CLAM3	Uist22CLAM3	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22CLAM4	Uist22CLAM4	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22CLAM5	Uist22CLAM5	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22CLAM6	Uist22CLAM6	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22CLAM7	Uist22CLAM7	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22CLAM8	Uist22CLAM8	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22CLAM9	Uist22CLAM9	CLAM	"57.63778118,-7.418245447"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x81female	Uist22x81female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x81male	Uist22x81male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x82female	Uist22x82female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x82male	Uist22x82male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x83female	Uist22x83female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x83male	Uist22x83male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x84female	Uist22x84female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x84male	Uist22x84male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x85female	Uist22x85female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x85male	Uist22x85male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x86female	Uist22x86female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x86male	Uist22x86male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x87female	Uist22x87female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x87male	Uist22x87male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x88female	Uist22x88female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x88male	Uist22x88male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x89male	Uist22x89male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x90female	Uist22x90female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x90male	Uist22x90male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x91male	Uist22x91male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x92female	Uist22x92female	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x92male	Uist22x92male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Uist22x93male	Uist22x93male	BHRM	"57.7261767,-7.177501418"	2022-05-25	United Kingdom	anad
+69293	Gasterosteus aculeatus	Scad_228	Scad_228	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Scad_240	Scad_240	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Obsm_645	Obsm_645	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obsm_717	Obsm_717	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obsm_295	Obsm_295	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obse_296	Obse_296	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Obsm_299	Obsm_299	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obse_301	Obse_301	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Obsm_302	Obsm_302	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obse_304	Obse_304	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Obse_305	Obse_305	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Obse_347	Obse_347	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Obse_348	Obse_348	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Obse_4_H8	Obse_4_H8	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Scad_229	Scad_229	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Obse_353	Obse_353	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Obse_355	Obse_355	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Obse_356	Obse_356	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Obse_357	Obse_357	OBSE	"57.60217939,-7.173225707"	not applicable	United Kingdom	resi
+69293	Gasterosteus aculeatus	Scad_231	Scad_231	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Scad_232	Scad_232	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Scad_233	Scad_233	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Scad_234	Scad_234	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Scad_236	Scad_236	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Scad_237	Scad_237	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Scad_238	Scad_238	SCAD	"57.57761716,-7.223331639"	not applicable	United Kingdom	fw
+69293	Gasterosteus aculeatus	Obsm_636	Obsm_636	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obsm_637	Obsm_637	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obsm_638	Obsm_638	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obsm_639	Obsm_639	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obsm_640	Obsm_640	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obsm_641	Obsm_641	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
+69293	Gasterosteus aculeatus	Obsm_642	Obsm_642	OBSM	"57.60217939,-7.173225707"	not applicable	United Kingdom	anad
