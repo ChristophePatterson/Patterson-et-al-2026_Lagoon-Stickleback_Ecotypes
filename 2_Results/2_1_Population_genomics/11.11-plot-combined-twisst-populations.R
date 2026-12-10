@@ -1,3 +1,4 @@
+.libPaths(c("/gpfs01/home/mbzcp2/R/x86_64-pc-linux-gnu-library/4.5.1", .libPaths()))
 source("~/apps/twisst/plot_twisst.R")
 # Read in unique combination of populations
 # args <- commandArgs(trailingOnly = TRUE)
@@ -246,12 +247,13 @@ twisst_data_all$chr <- gsub("chr", "", twisst_data_all$chr)
 top_weight_all_comp$chr <- gsub("chr", "", top_weight_all_comp$chr)
 twisst_data_all$chr <- factor(twisst_data_all$chr, levels = gsub("chr", "", scaf$Sequence.name[order(scaf$GenBank.seq.accession)]))
 top_weight_all_comp$chr <- factor(top_weight_all_comp$chr, levels = gsub("chr", "", scaf$Sequence.name[order(scaf$GenBank.seq.accession)]))
+scaf$chr <- factor(scaf$chr, levels = scaf$chr[order(scaf$GenBank.seq.accession)])
 
 ## Create heat map for ecotype tree
 pEco <- ggplot(twisst_data_all) +
+  geom_segment(aes(x = start, xend = end, run_name, col = topo2), linewidth = 3) +
   geom_segment(data = top_weight_all_comp[top_weight_all_comp$all_eco_over_2.3rds,], aes(x = start, xend = end, " "), col = "firebrick3", linewidth = 2.5, lineend = "round") +
   geom_segment(data = top_weight_all_comp[top_weight_all_comp$all_eco_over_95,], aes(x = start, xend = end, " "), col = "black", linewidth = 2.5, lineend = "round") +
-  geom_segment(aes(x = start, xend = end, run_name, col = topo2), linewidth = 3) +
   coord_cartesian(ylim = c(1, 6), clip="off") +
   geom_vline(data = scaf, aes(xintercept = Seq.length)) +
   # scale_color_viridis_c(option = "rocket") +
