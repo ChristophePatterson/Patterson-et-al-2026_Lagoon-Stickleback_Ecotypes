@@ -20,7 +20,7 @@
 module purge
 source /gpfs01/home/${USER}/.bashrc
 conda activate bcftools-env
-module load R-uoneasy/4.2.1-foss-2022a
+module load R-uoneasy/4.5.1-gfbf-2025a
 
 # set variables
 wkdir=/gpfs01/home/mbzcp2/data/sticklebacks
@@ -80,11 +80,17 @@ grep -w "g1118" /gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCA_046562415.1_Du
 grep -w "g1118" /gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCA_046562415.1_Duke_GAcu_1.0_genomic_functional_annotation/GCA_046562415.1_Duke_GAcu_1.0_genomic_blast_matches.gtf | \
     awk -v OFS='\t' '{print $1, $2, $3, $5, $6, $7, $9}' > ${output_dir}/atp1a1a_info.bed
 
+grep -w "g1118" /gpfs01/home/mbzcp2/data/sticklebacks/genomes/GCA_046562415.1_Duke_GAcu_1.0_genomic_functional_annotation/GCA_046562415.1_Duke_GAcu_1.0_genomic_blast_matches.gtf | \
+    awk -v OFS='\t' '$5=="gene" {print $1, $2, $3}' > ${output_dir}/atp1a1a_gene.bed
 
 # Subset VCF to CDS region
 bcftools view -R ${output_dir}/atp1a1a_t1.bed -Ov -o ${output_dir}/stickleback_DUIN_chrI_inv_SNPs_atp1a1a.vcf.gz ${output_dir}/stickleback_DUIN_chrI_inv_SNPs.vcf.gz 
 bcftools view -R ${output_dir}/atp1a1a_t1.bed -Ov -o ${output_dir}/stickleback_SNPs.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2_atp1a1a.vcf.gz ${output_dir}/stickleback_SNPs.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2_chrI_inv.vcf.gz
+bcftools view -R ${output_dir}/atp1a1a_t1.bed -Ov -o ${output_dir}/stickleback_all.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2_atp1a1a.vcf.gz $wkdir/vcfs/$vcf_ver/stickleback_all.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2.vcf.gz
+bcftools view -V indels -R ${output_dir}/atp1a1a_gene.bed -Ov -o ${output_dir}/stickleback_all.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2_atp1a1a.vcf.gz $wkdir/vcfs/$vcf_ver/stickleback.bcf
 
+module load R-uoneasy/4.5.1-gfbf-2025a
+module load R-bundle-CRAN/2025.10-foss-2025a
 # Run sliding window analysis
 Rscript ~/code/Github/stickleback-Uist-species-pairs/2_Results/2_2_Divergence_estimates/19.01-analyse-chrI-inversion-divergence.R \
     ${output_dir}/stickleback_SNPs.NOGTDP5.MEANGTDP5_200.Q60.SAMP0.8.MAF2_chrI_inv.vcf.gz \
@@ -118,7 +124,8 @@ raxml-ng --bsconverge --bs-trees ${SNP_library}_raxml_GTGTR4_G_ASC_LEWIS_BS500_P
 
 ## module purge
 ## Load R
-module load R-uoneasy/4.2.1-foss-2022a
+module load R-uoneasy/4.5.1-gfbf-2025a
+module load R-bundle-CRAN/2025.10-foss-2025a
 
 # Run R plotting script
 Rscript /gpfs01/home/mbzcp2/code/Github/stickleback-Uist-species-pairs/2_Results/2_2_Divergence_estimates/16.01-plot-raxml-results.R \
