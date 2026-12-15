@@ -219,7 +219,8 @@ CSS.wide <- CSS.wide %>%
   mutate(goal =  +(row_number() == which.max(temp) & any(temp))) %>%
   group_by(chr) %>%
   mutate(all.goal.0001 = ifelse(temp, paste0(dplyr::first(chr), "_", cumsum(goal)), NA)) %>%
-  select(-temp, -temp1)
+  select(-temp, -temp1) %>%
+  ungroup()
 
 
 # Calculate mean across all populations
@@ -880,7 +881,6 @@ CSS.wide$Overlap.Roberts[queryHits(findOverlaps(CSS.wide_ranges, Roberts_2021_ra
 CSS.wide %>%
   write.table(file = paste0(CSS.dir, "/stickleback.dropPops.", CSS.run,"_CSS_all_sig_combine_with_overlaps.csv"), row.names = F, quote = F, sep = ",")
 
-
 CSS.wide.simple <- CSS.wide %>% ungroup %>% select(chr, start, end, start.cum, end.cum, any.sig.qvalue.0001, all.sig.qvalue.0001, Overlap.Jones2012, Overlap.Roberts)
 
 n.wnd <- length(CSS.wide.simple$start)
@@ -919,7 +919,7 @@ perm.regions.df <- perm.regions.df %>%
   mutate(perm.overlaps.Jones.prop = perm.overlaps.Jones/sum(jones),
          perm.overlaps.Roberts.prop = perm.overlaps.Roberts/sum(roberts),
          perm.overlaps.Jones.any.prop = perm.overlaps.Jones.any/sum(jones),
-         perm.overlaps.Jones.any.prop = perm.overlaps.Roberts.any/sum(roberts))
+         perm.overlaps.Roberts.any.prop = perm.overlaps.Roberts.any/sum(roberts))
 
 CSS_overlap_stats <- CSS.wide.simple %>% 
   summarise(Jones_actual_overlap = sum(all.sig.qvalue.0001 & Overlap.Jones2012, na.rm = T)/sum(Overlap.Jones2012),
@@ -927,37 +927,50 @@ CSS_overlap_stats <- CSS.wide.simple %>%
             Jones_any_overlap = sum(any.sig.qvalue.0001 & Overlap.Jones2012, na.rm = T)/sum(Overlap.Jones2012),
             Roberts_any_overlap = sum(any.sig.qvalue.0001 & Overlap.Roberts, na.rm = T)/sum(Overlap.Roberts))
 
-perm.plot.J <- ggplot(perm.regions.df, aes(x = perm.overlaps.Jones.prop)) +
-   geom_histogram(aes(y = after_stat(count / sum(count))), bins = 100) +
-   geom_vline(xintercept = CSS_overlap_stats$Jones_actual_overlap) +
-   annotate(geom = "point", x = CSS_overlap_stats$Jones_actual_overlap, y = 0.75, size = 8, shape = 18) + 
-   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Percentage of observations in random permutations") +
-   scale_x_continuous(name = "Proportion of windows that overlap with Jones et al 2012")
+# Print 
+perm.regions.df %>%
+  select(-i.perm) %>%
+  summarise(across(ends_with("prop"), list(min = min, max = max, mean = mean, sd = sd))) %>% t() %>%
+  write.table(file = paste0(CSS.dir, "/stickleback.dropPops.", CSS.run,"_permutation_stats.txt"))
 
-perm.plot.R <- ggplot(perm.regions.df, aes(x = perm.overlaps.Roberts.prop)) +
-   geom_histogram(aes(y = after_stat(count / sum(count))), bins = 100) +
-   geom_vline(xintercept = CSS_overlap_stats$Roberts_actual_overlap) +
-   annotate(geom = "point", x = CSS_overlap_stats$Roberts_actual_overlap, y = 0.75, size = 8, shape = 18) + 
-   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Percentage of observations in random permutations") +
-   scale_x_continuous(name = "Proportion of windows that overlap with Roberts-Kingman et al 2012")
-   
-ggsave("test.png", (perm.plot.J / perm.plot.R) & theme_bw(), width = 10, height = 10)
 
-perm.plot.J <- ggplot(perm.regions.df, aes(x = perm.overlaps.Jones.any.prop)) +
-   geom_histogram(aes(y = after_stat(count / sum(count))), bins = 100) +
-   geom_vline(xintercept = CSS_overlap_stats$Jones_any_overlap) +
-   annotate("point", x = CSS_overlap_stats$Jones_any_overlap, y = 0.75, size = 8, shape = 18) + 
-   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Percentage of observations in random permutations") +
-   scale_x_continuous(name = "Proportion of windows that overlap with Jones et al 2012")
+CSS.wide.simple %>%
+  filter(Overlap.Jones2012) %>%
+  select(-start.cum, -end.cum, -all.sig.qvalue.0001) %>%
+  print(n = 1000)
 
-perm.plot.R <- ggplot(perm.regions.df, aes(x = perm.overlaps.Jones.any.prop)) +
+perm.plot.J <- ggplot(perm.regions.df, aes(x = perm.overlaps.Jones.prop*100)) +
    geom_histogram(aes(y = after_stat(count / sum(count))), bins = 100) +
-   geom_vline(xintercept = CSS_overlap_stats$Roberts_any_overlap) +
-   annotate("point", x = CSS_overlap_stats$Roberts_any_overlap, y = 0.75, size = 8, shape = 18) + 
-   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Percentage of observations in random permutations") +
-   scale_x_continuous(name = "Proportion of windows that overlap with Roberts-Kingman et al 2012")
-   
-ggsave("test.png", (perm.plot.J / perm.plot.R) & theme_bw(), width = 10)
+   geom_vline(xintercept = CSS_overlap_stats$Jones_actual_overlap*100) +
+   annotate(geom = "point", x = CSS_overlap_stats$Jones_actual_overlap*100, y = 0.75, size = 8, shape = 18) + 
+   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Random permutations") +
+   scale_x_continuous(name = "Overlap with Jones et al 2012 (%)", limits = c(0,100))
+
+perm.plot.R <- ggplot(perm.regions.df, aes(x = perm.overlaps.Roberts.prop*100)) +
+   geom_histogram(aes(y = after_stat(count / sum(count))), bins = 100) +
+   geom_vline(xintercept = CSS_overlap_stats$Roberts_actual_overlap*100) +
+   annotate(geom = "point", x = CSS_overlap_stats$Roberts_actual_overlap*100, y = 0.75, size = 8, shape = 18) + 
+   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Random permutations") +
+   scale_x_continuous(name = "Overlap with Roberts-Kingman et al 2012 (%)", limits = c(0,100))
+
+ggsave("test.png", (perm.plot.J / perm.plot.R) & theme_bw(), width = 8, height = 8)
+ggsave(paste0(CSS.dir, "/stickleback.dropPops.", CSS.run,"_permutations_allLoch.png"), (perm.plot.J / perm.plot.R + plot_annotation(tag_level = "a", tag_prefix = "(", tag_suffix = ")")) & theme_bw(), width = 8, height = 8)
+
+perm.plot.J <- ggplot(perm.regions.df, aes(x = perm.overlaps.Jones.any.prop*100)) +
+   geom_histogram(aes(y = after_stat(count / sum(count))), bins = 100) +
+   geom_vline(xintercept = CSS_overlap_stats$Jones_any_overlap*100) +
+   annotate("point", x = CSS_overlap_stats$Jones_any_overlap*100, y = 0.75, size = 8, shape = 18) + 
+   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Random permutations") +
+   scale_x_continuous(name = "Any overlap with Jones et al 2012", limits = c(0,100))
+
+perm.plot.R <- ggplot(perm.regions.df, aes(x = perm.overlaps.Roberts.any.prop*100)) +
+   geom_histogram(aes(y = after_stat(count / sum(count))), bins = 100) +
+   geom_vline(xintercept = CSS_overlap_stats$Roberts_any_overlap*100) +
+   annotate("point", x = CSS_overlap_stats$Roberts_any_overlap*100, y = 0.75, size = 8, shape = 18) + 
+   scale_y_continuous(labels = scales::percent, limits = c(0, 1), name = "Random permutations") +
+   scale_x_continuous(name = "Any overlap with Roberts-Kingman et al 2012 (%)",limits = c(0,100))
+
+ggsave(paste0(CSS.dir, "/stickleback.dropPops.", CSS.run,"_permutations_anyLoch.png"), (perm.plot.J / perm.plot.R + plot_annotation(tag_level = "a", tag_prefix = "(", tag_suffix = ")")) & theme_bw(), width = 8, height = 8)
 
 ## Calc Venn Overlaps
 venn.list <- list(This_study = CSS.wide$start.cum[CSS.wide$all.sig.qvalue.0001&!is.na(CSS.wide$all.sig.qvalue.0001)],
@@ -974,6 +987,23 @@ length(CSS.wide$start.cum[CSS.wide$Overlap.Roberts&!is.na(CSS.wide$all.sig.qvalu
 pVenn <- ggVennDiagram(venn.list) + scale_fill_gradient(low="grey90",high = "red") + theme(legend.position = "none")
 
 ggsave("test.png", pVenn, width = 19, height = 10)
+
+## Calc Venn Overlaps
+venn.list.any <- list(This_study = CSS.wide$start.cum[CSS.wide$any.sig.qvalue.0001&!is.na(CSS.wide$any.sig.qvalue.0001)],
+                  Jones_et_al_2012 = CSS.wide$start.cum[CSS.wide$Overlap.Jones2012&!is.na(CSS.wide$all.sig.qvalue.0001)],
+                  Roberts_et_al_2021 = CSS.wide$start.cum[CSS.wide$Overlap.Roberts&!is.na(CSS.wide$all.sig.qvalue.0001)])
+
+print("XXXXXXX PRINT STATS XXXXXXXX")
+print("How many 2500 window were significant in Jones and this study")
+length(CSS.wide$start.cum[CSS.wide$Overlap.Jones2012&!is.na(CSS.wide$any.sig.qvalue.0001)])
+print("How many 2500 window were significant in Roberts and this study")
+length(CSS.wide$start.cum[CSS.wide$Overlap.Roberts&!is.na(CSS.wide$any.sig.qvalue.0001)])
+
+# Create plot
+pVenn.any <- ggVennDiagram(venn.list.any) + scale_fill_gradient(low="grey90",high = "red") + theme(legend.position = "none")
+
+ggsave("test.png", pVenn, width = 19, height = 10)
+
 
 
 ## Venn Diagram for each individual dropped population
